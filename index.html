@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أجمل ليالي العمر ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Reem+Kufi:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0314;
+            overflow-x: hidden;
+        }
+        .romantic-title {
+            font-family: 'Reem+Kufi', sans-serif;
+        }
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at center, #16072b 0%, #05010c 100%);
+            z-index: -2;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: blink var(--duration, 3s) infinite ease-in-out;
+            opacity: var(--opacity, 0.5);
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        /* Floating Hearts */
+        .heart-particle {
+            position: absolute;
+            color: rgba(239, 68, 68, 0.6);
+            pointer-events: none;
+            animation: floatUp var(--duration, 4s) linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Interactive Constellation Star */
+        .magic-star {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .magic-star:hover {
+            transform: scale(1.5);
+            text-shadow: 0 0 15px #f43f5e;
+        }
+    </style>
+</head>
+<body class="text-white select-none">
+
+    <div class="stars" id="starsContainer"></div>
+    <div id="heartsContainer" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <button id="musicBtn" class="fixed top-4 right-4 z-50 bg-pink-600/80 hover:bg-pink-600 text-white p-3 rounded-full shadow-lg backdrop-blur-sm transition hidden items-center justify-center w-12 h-12">
+        <i id="musicIcon" class="fas fa-music animate-spin"></i>
+    </button>
+    
+    <audio id="bgMusic" loop src="Ramy_Sabry_Agmal_Layaly_رامي_صبري_أجمل_لياليM4A_128K_cut_168sec.mp3"></audio>
+
+    <section id="loginSection" class="min-h-screen flex flex-col items-center justify-center px-4 relative z-10">
+        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl border border-white/20 max-w-md w-full text-center">
+            <div class="w-20 h-20 bg-pink-500/20 text-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                <i class="fas fa-heart text-3xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">اهلا بي احلي ملاك  في الكون ❤️</h2>
+            <p class="text-gray-300 text-sm mb-6">اكتبي تاريخ ميلادك يملاك </p>
+            
+            <div class="relative mb-4">
+                <input type="password" id="passwordInput" placeholder="21/6/2005" class="w-full bg-black/40 border border-pink-500/30 rounded-xl px-4 py-3 text-center tracking-widest text-lg focus:outline-none focus:border-pink-500 text-pink-300">
+            </div>
+            
+            <p id="errorMessage" class="text-red-400 text-sm font-semibold mb-4 opacity-0 transition-opacity duration-300">للأسف... جرب تاني ❤️</p>
+            
+            <button onclick="checkPassword()" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 font-bold py-3 rounded-xl transition shadow-lg"> افتحي الهديه 
+                              ✨
+            </button>
+        </div>
+    </section>
+
+    <main id="mainContent" class="hidden relative z-10 max-w-4xl mx-auto px-4 pb-24">
+        
+        <section class="min-h-screen flex flex-col items-center justify-center text-center py-20">
+            <h1 class="romantic-title text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-red-400 to-purple-400 mb-6">
+                أجمل ليالي العمر
+            </h1>
+            <p class="text-3xl md:text-4xl font-bold text-pink-200 tracking-wide mb-8">Rowaida ❤️</p>
+            <i class="fas fa-chevron-down text-2xl text-pink-400/50 animate-bounce mt-12"></i>
+        </section>
+
+        <section class="fade-in-section bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 text-center my-16 shadow-xl">
+            <h3 class="text-xl md:text-2xl text-pink-300 font-bold mb-6">بقالي أحبك من...</h3>
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
+                <div class="bg-black/30 p-4 rounded-xl border border-pink-500/20">
+                    <span id="days" class="text-3xl md:text-4xl font-bold text-white block">00</span>
+                    <span class="text-xs text-gray-400 mt-1 block">يوم</span>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-pink-500/20">
+                    <span id="hours" class="text-3xl md:text-4xl font-bold text-white block">00</span>
+                    <span class="text-xs text-gray-400 mt-1 block">ساعة</span>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-pink-500/20">
+                    <span id="minutes" class="text-3xl md:text-4xl font-bold text-white block">00</span>
+                    <span class="text-xs text-gray-400 mt-1 block">دقيقة</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in-section my-20 text-center">
+            <h3 class="text-2xl font-bold text-pink-300 mb-2"><i class="fas fa-wand-magic-sparkles ml-2"></i>سماء أمنياتنا المشتركة</h3>
+            <p class="text-gray-400 text-sm mb-8">اضغطي على النجوم يعمري  ✨</p>
+            
+            <div class="bg-black/40 border border-pink-500/10 rounded-2xl p-8 min-h-[300px] relative overflow-hidden flex flex-wrap items-center justify-center gap-8 md:gap-16">
+                <div class="magic-star text-amber-300 text-4xl" onclick="shootStar(this, 'كل تفصيلة معاكي ليها معنى 🌸')">
+                    <i class="fas fa-star animate-pulse"></i>
+                </div>
+                <div class="magic-star text-pink-400 text-5xl" onclick="shootStar(this, 'إنتي أحلى حاجة حصلتلي في حياتي 💕')">
+                    <i class="fas fa-star animate-pulse"></i>
+                </div>
+                <div class="magic-star text-purple-400 text-4xl" onclick="shootStar(this, 'كل يوم بيعدي بحبك أكتر واكتر ♾️')">
+                    <i class="fas fa-star animate-pulse"></i>
+                </div>
+                <div class="magic-star text-red-400 text-5xl" onclick="shootStar(this, 'معاكي وبس بحس بالأمان المطلق ❤️')">
+                    <i class="fas fa-star animate-pulse"></i>
+                </div>
+                <div class="magic-star text-yellow-200 text-4xl" onclick="shootStar(this, 'اختياري ليكي كان أجمل اختيار في العمر 🌟')">
+                    <i class="fas fa-star animate-pulse"></i>
+                </div>
+
+                <div id="magicMessageDisplay" class="absolute bottom-6 left-0 right-0 text-xl font-bold text-pink-200 min-h-[30px] transition-all duration-300 px-4"></div>
+            </div>
+        </section>
+
+        <section class="fade-in-section bg-gradient-to-br from-purple-900/40 to-pink-900/40 backdrop-blur-md rounded-2xl p-8 border border-pink-500/20 my-20 shadow-2xl">
+            <h3 class="text-2xl font-bold text-pink-300 mb-6 text-right">رسالة من القلب 💌</h3>
+            <div id="letterBody" class="text-lg leading-relaxed text-gray-100 text-right min-h-[120px]"></div>
+        </section>
+
+        <section id="cakeSection" class="fade-in-section text-center my-20 flex flex-col items-center">
+            <h3 class="text-xl text-pink-300 mb-6 font-bold">اضغطي على التورتة واصنعي أمنية ✨</h3>
+            
+            <div id="cakeBtn" onclick="triggerConfetti()" class="text-7xl md:text-8xl cursor-pointer hover:scale-125 transform transition duration-300 filter drop-shadow-[0_10px_10px_rgba(244,63,94,0.3)] inline-block">
+                🎂
+            </div>
+            
+            <div id="finaleMessage" class="hidden mt-8 text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-red-400 tracking-wide">
+                🎉 Happy Birthday My Love 🎉
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const CORRECT_PASSWORD = "21/6/2005"; 
+        const LOVE_START_DATE = new Date("2024-07-12T00:00:00"); 
+        
+        const letterText = "717 يوم عدوا علينا بس والله حاسس إنهم عمر كامل عشته معاكي..\n\nكل يوم فيهم كان ليه ذكرى وكل ذكرى ليها مكان في قلبي وكل مرة بفتكر أي موقف بينا بضحك من غير ما احس..\n\nفاكرة اول مرة شوفتك بعد السنين عند المزلقان..\n\nيمكن انتي متعرفيش الموقف ده عمل فيا ايه كنت ببصلك ومش مستوعب اني شوفتك بعد السنين دي كلها وحاسس إن السنين كلها اختفت في ثانية..\n\nومن وقتها وانا حاسس إن ربنا كان بيرتب كل حاجة عشان يجمعنا في الوقت ده ولو خيروني ارجع الزمن تاني هختار نفس اللحظة ونفس المكان ونفس البداية..\n\nانتي مش مجرد حد بحبه انتي بقيتي جزء من يومي وجزء من دعائي وجزء من كل حاجة حلوة في حياتي..\n\nبجد انا مقدر كل حاجة عملتيها عشاني ومقدر كل مرة وقفتي فيها جنبي ومقدر كل مرة استحملتيني فيها ومقدر كل مرة حاولتي تفرحيني ومقدر كل كلمة حلوة قولتيهالي في وقت كنت محتاجها ومقدر اهتمامك وخوفك عليا وسؤالك عني حتى في ابسط التفاصيل..\n\nيمكن في حاجات كتير معبرتش عنها وقتها بس والله عمري ما نسيت ولا هنسى أي حاجة حلوة عملتيها عشاني..\n\nانا بحبك بطريقة يمكن معرفش اوصفها بس كل اللي اقدر اقوله إن وجودك في حياتي خلاني احسن وخلاني اتطمن وخلاني احس إن ليا حد ولما ببص للمستقبل مبشوفش غيرك..\n\nكل يوم بدعي ربنا واقوله يا رب لو كانت دي خير ليا قربها مني اكتر واكتبها من نصيبي بالحلال ولو مش خير خليها خير يا رب..\n\nيا رب اجمعنا على خير..\n\nيا رب متشوفش عنينا غير الفرح..\n\nيا رب اكتب لنا بيت كله راحة ومودة ورحمة..\n\nيا رب ارزقنا ايام كتير نفضل نحكي فيها عن اول مقابلة عند المزلقان ونضحك ونقول ازاي كانت بداية اجمل قصة في حياتنا..\n\nانا نفسي يجي اليوم اللي ابصلك فيه واقولك الحمد لله ان ربنا استجاب لكل دعوة كنت بدعيها واحنا سوا في بيت واحد..\n\nيمكن الايام تعدي ويمكن السنين تجري بس اللي متأكد منه إن حبي ليكي عمره ما هيقل بالعكس كل يوم بيعدي بتعلق بيكي اكتر وكل يوم بتأكديلي إن اختياري ليكي كان احلى اختيار خدته في حياتي..\n\nربنا يعلم اني بحبك من كل قلبي ويعلم اني عمري ما اتمنيت حد في حياتي قد ما اتمنيتك..\n\nوكل اللي بطلبه من ربنا إنه يحفظك ويبارك في عمرك ويبعد عنك اي وجع ويجعلني سبب في ضحكتك مش في دموعك..\n\nولو ربنا كتبلي امنية واحدة تتحقق هتكون إننا نكمل عمرنا كله سوا وإن يفضل اسمك مرتبط باسمي لحد اخر يوم في عمرنا..\n\nبحبك اوي..\n\nوربنا يخليكي ليا ويتمملنا على خير ويجمعنا بالحلال قريب ويباركلنا في اللي بينا ويجعل كل يوم جاي احلى من اللي قبله..\n\nوكل سنة وانتي اجمل نعمة ربنا رزقني بيها واجمل حاجة حصلتلي في حياتي ❤️";
+
+        // توليد النجوم في الخلفية
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = `${Math.random() * 3}px`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${2 + Math.random() * 4}s`);
+            star.style.setProperty('--opacity', `${0.3 + Math.random() * 0.7}`);
+            starsContainer.appendChild(star);
+        }
+
+        // توليد القلوب المتطايرة تلقائياً
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            if(!heartsContainer) return;
+            const heart = document.createElement('i');
+            heart.className = 'fas fa-heart heart-particle';
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.setProperty('--duration', `${3 + Math.random() * 4}s`);
+            heart.style.fontSize = `${10 + Math.random() * 20}px`;
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 400);
+
+        // أنيميشن تفاعل النجوم السحرية
+        function shootStar(element, msg) {
+            const rect = element.getBoundingClientRect();
+            confetti({
+                particleCount: 20,
+                spread: 50,
+                origin: { x: rect.left / window.innerWidth, y: rect.top / window.innerHeight }
+            });
+
+            const icon = element.querySelector('i');
+            icon.className = 'fas fa-heart text-red-500 animate__animated animate__heartBeat';
+            
+            const display = document.getElementById('magicMessageDisplay');
+            display.innerHTML = msg;
+            display.className = "absolute bottom-6 left-0 right-0 text-xl font-bold text-pink-300 px-4 animate__animated animate__fadeInUp";
+
+            setTimeout(() => {
+                icon.className = 'fas fa-star animate-pulse';
+            }, 2000);
+        }
+
+        // التحقق وتشغيل الهدية والموسيقى
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+            
+            if (input === CORRECT_PASSWORD) {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+                
+                const music = document.getElementById('bgMusic');
+                const musicBtn = document.getElementById('musicBtn');
+                musicBtn.classList.remove('hidden');
+                musicBtn.classList.add('flex');
+                
+                // تشغيل الأغنية فوراً وإعادة المحاولة في حال اعترض المتصفح
+                const playPromise = music.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        console.log("تم تشغيل الموسيقى بنجاح بمجرد ضغط المستخدم");
+                    }).catch(error => {
+                        console.log("فشل التشغيل التلقائي بسبب إعدادات المتصفح، سيتم التشغيل عند الضغط على زر الموسيقى العائم");
+                    });
+                }
+
+                initCounter();
+                initScrollAnimation();
+                startTypingEffect();
+                
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            } else {
+                errorMsg.style.opacity = '1';
+                setTimeout(() => { errorMsg.style.opacity = '0'; }, 3000);
+            }
+        }
+
+        // التحكم بالموسيقى
+        const musicBtn = document.getElementById('musicBtn');
+        const audio = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        
+        musicBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = 'fas fa-music animate-spin';
+            } else {
+                audio.pause();
+                musicIcon.className = 'fas fa-pause';
+            }
+        });
+
+        // العداد التصاعدي الدقيق
+        function initCounter() {
+            function updateCounter() {
+                const now = new Date();
+                const difference = now - LOVE_START_DATE;
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            }
+            updateCounter();
+            setInterval(updateCounter, 60000);
+        }
+
+        // تأثير كتابة الرسالة حرفًا بحرف
+        function startTypingEffect() {
+            const container = document.getElementById('letterBody');
+            let index = 0;
+            container.innerHTML = "";
+            function type() {
+                if (index < letterText.length) {
+                    let char = letterText.charAt(index);
+                    if (char === '\n') {
+                        container.innerHTML += '<br>';
+                    } else {
+                        container.innerHTML += char;
+                    }
+                    index++;
+                    setTimeout(type, 40);
+                }
+            }
+            setTimeout(type, 1000);
+        }
+
+        // انيميشن التورتة والاحتفال الملون
+        function triggerConfetti() {
+            const cake = document.getElementById('cakeBtn');
+            const finale = document.getElementById('finaleMessage');
+            
+            cake.classList.add('animate__animated', 'animate__rubberBand');
+            
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 6, angle: 60, spread: 60, origin: { x: 0 } });
+                confetti({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1 } });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+
+            finale.classList.remove('hidden');
+            finale.classList.add('animate__animated', 'animate__jackInTheBox');
+            setTimeout(() => { cake.classList.remove('animate__rubberBand'); }, 1000);
+        }
+
+        // ظهور العناصر بنعومة وسلاسة عند التمرير
+        function initScrollAnimation() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        if(entry.target.id === 'cakeSection') {
+                            document.getElementById('cakeBtn').classList.add('animate__animated', 'animate__bounceInDown');
+                        }
+                    }
+                });
+            }, { threshold: 0.15 });
+            sections.forEach(s => observer.observe(s));
+        }
+    </script>
+</body>
+</html>
